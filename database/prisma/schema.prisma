@@ -1,0 +1,200 @@
+// ============================
+// 智能写作助手 — 数据库 Schema
+// 版本: v1.0 | 开发: SQLite | 生产: PostgreSQL
+// ============================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============================
+// 用户
+// ============================
+model User {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  passwordHash   String    @map("password_hash")
+  name           String?
+  avatarUrl      String?   @map("avatar_url")
+  locale         String    @default("zh-CN")
+  quotaDaily     Int       @default(20)
+  quotaUsed      Int       @default(0)
+  quotaResetAt   DateTime? @map("quota_reset_at")
+  deepseekApiKey String?   @map("deepseek_api_key")
+  preferredModel String    @default("deepseek-v4-pro") @map("preferred_model")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  documents      Document[]
+  conversations  ChatConversation[]
+  userTemplates  UserTemplate[]
+  quotaLogs      AiQuotaLog[]
+  exportJobs     ExportJob[]
+
+  @@map("users")
+}
+
+// ============================
+// 文档
+// ============================
+model Document {
+  id        String    @id @default(cuid())
+  userId    String    @map("user_id")
+  title     String    @default("Untitled")
+  content   String    @default("{}")
+  plainText String?   @map("plain_text")
+  status    String    @default("draft")
+  wordCount Int       @default(0) @map("word_count")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  user          User               @relation(fields: [userId], references: [id])
+  versions      DocumentVersion[]
+  conversations ChatConversation[]
+
+  @@index([userId, updatedAt])
+  @@index([userId, status])
+  @@map("documents")
+}
+
+// ============================
+// 文档版本历史
+// ============================
+model DocumentVersion {
+  id         String   @id @default(cuid())
+  documentId String   @map("document_id")
+  content    String
+  version    Int
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@index([documentId, version])
+  @@map("document_versions")
+}
+
+// ============================
+// AI 对话会话
+// ============================
+model ChatConversation {
+  id         String   @id @default(cuid())
+  userId     String   @map("user_id")
+  documentId String?  @map("document_id")
+  title      String   @default("New Chat")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  user     User           @relation(fields: [userId], references: [id])
+  document Document?      @relation(fields: [documentId], references: [id], onDelete: SetNull)
+  messages ChatMessage[]
+
+  @@index([userId, updatedAt])
+  @@map("chat_conversations")
+}
+
+// ============================
+// 对话消息
+// ============================
+model ChatMessage {
+  id             String   @id @default(cuid())
+  conversationId String   @map("conversation_id")
+  role           String
+  content        String
+  tokensUsed     Int?     @map("tokens_used")
+  modelUsed      String?  @map("model_used")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  conversation ChatConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+  @@map("chat_messages")
+}
+
+// ============================
+// 模板
+// ============================
+model Template {
+  id            String   @id @default(cuid())
+  key           String   @unique
+  category      String
+  title         String
+  titleEn       String?  @map("title_en")
+  description   String
+  descriptionEn String?  @map("description_en")
+  icon          String   @default("📄")
+  fields        String   @default("[]")
+  prompt        String
+  sortOrder     Int      @default(0) @map("sort_order")
+  isActive      Boolean  @default(true) @map("is_active")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  userTemplates UserTemplate[]
+
+  @@index([category, sortOrder])
+  @@map("templates")
+}
+
+// ============================
+// 用户模板收藏与自定义
+// ============================
+model UserTemplate {
+  id           String   @id @default(cuid())
+  userId       String   @map("user_id")
+  templateId   String   @map("template_id")
+  isFavorite   Boolean  @default(false) @map("is_favorite")
+  isCustom     Boolean  @default(false) @map("is_custom")
+  customName   String?  @map("custom_name")
+  customPrompt String?  @map("custom_prompt")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  user     User     @relation(fields: [userId], references: [id])
+  template Template @relation(fields: [templateId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, templateId])
+  @@map("user_templates")
+}
+
+// ============================
+// AI 配额使用日志
+// ============================
+model AiQuotaLog {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  action    String
+  tokensIn  Int      @map("tokens_in")
+  tokensOut Int      @map("tokens_out")
+  modelUsed String   @map("model_used")
+  cost      Float    @default(0)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, createdAt])
+  @@map("ai_quota_logs")
+}
+
+// ============================
+// 导出任务
+// ============================
+model ExportJob {
+  id          String    @id @default(cuid())
+  userId      String    @map("user_id")
+  documentId  String    @map("document_id")
+  format      String
+  status      String    @default("pending")
+  fileUrl     String?   @map("file_url")
+  error       String?
+  createdAt   DateTime  @default(now()) @map("created_at")
+  completedAt DateTime? @map("completed_at")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, status])
+  @@map("export_jobs")
+}

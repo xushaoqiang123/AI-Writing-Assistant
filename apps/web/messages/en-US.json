@@ -1,0 +1,86 @@
+{
+  "common": {
+    "appName": "AI Writing Assistant",
+    "appDescription": "AI-powered all-scenario writing tool",
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "retry": "Retry",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "confirm": "Confirm",
+    "search": "Search"
+  },
+  "nav": {
+    "templates": "Templates",
+    "documents": "My Documents",
+    "settings": "Settings",
+    "logout": "Logout"
+  },
+  "auth": {
+    "login": "Log In",
+    "register": "Sign Up",
+    "email": "Email",
+    "password": "Password",
+    "name": "Name (optional)",
+    "loginButton": "Log In",
+    "registerButton": "Create Account",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "goToRegister": "Sign Up",
+    "goToLogin": "Log In"
+  },
+  "editor": {
+    "untitled": "Untitled",
+    "placeholder": "Start writing, or press / for commands...",
+    "wordCount": "{count} words",
+    "lastSaved": "Last saved {time}",
+    "saving": "Saving...",
+    "saved": "Saved"
+  },
+  "aiInline": {
+    "polish": "Polish",
+    "expand": "Expand",
+    "shorten": "Shorten",
+    "correct": "Correct",
+    "translate": "Translate",
+    "changeTone": "Change Tone",
+    "continue": "Continue",
+    "processing": "AI processing..."
+  },
+  "aiChat": {
+    "title": "AI Writing Assistant",
+    "placeholder": "Ask AI to help you write...",
+    "send": "Send",
+    "emptyState": "Ask AI a question or request writing help",
+    "contextHint": "Aware of current document"
+  },
+  "templates": {
+    "title": "Template Library",
+    "emptyState": "No templates available",
+    "categories": {
+      "office": "Office",
+      "creative": "Creative",
+      "academic": "Academic",
+      "social": "Social",
+      "marketing": "Marketing"
+    },
+    "useTemplate": "Use Template",
+    "preview": "Preview",
+    "generate": "Generate Draft"
+  },
+  "documents": {
+    "title": "My Documents",
+    "emptyState": "No documents yet. Create your first one!",
+    "create": "New Document",
+    "rename": "Rename",
+    "deleteConfirm": "Are you sure you want to delete this document?",
+    "searchPlaceholder": "Search documents..."
+  },
+  "sidebar": {
+    "documents": "Documents",
+    "templates": "Templates",
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar"
+  }
+}

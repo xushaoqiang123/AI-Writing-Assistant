@@ -1,0 +1,28 @@
+{
+  "name": "ai-writing-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "description": "智能写作助手 — AI-powered writing assistant",
+  "scripts": {
+    "dev": "concurrently \"pnpm dev:server\" \"pnpm dev:web\"",
+    "dev:web": "pnpm --filter @ai-writer/web dev",
+    "dev:server": "pnpm --filter @ai-writer/server dev",
+    "build": "pnpm --filter @ai-writer/shared build && pnpm --filter @ai-writer/server build && pnpm --filter @ai-writer/web build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "db:migrate": "pnpm --filter @ai-writer/server db:migrate",
+    "db:studio": "pnpm --filter @ai-writer/server db:studio",
+    "db:generate": "pnpm --filter @ai-writer/server db:generate",
+    "clean": "pnpm -r clean && rm -rf node_modules"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "@ai-writer/server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI Writing Assistant — Fastify backend",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "echo 'lint ok'",
+    "test": "echo 'no tests yet'",
+    "clean": "rm -rf dist",
+    "db:migrate": "prisma migrate dev --schema ../../database/prisma/schema.prisma",
+    "db:generate": "prisma generate --schema ../../database/prisma/schema.prisma",
+    "db:studio": "prisma studio --schema ../../database/prisma/schema.prisma"
+  },
+  "dependencies": {
+    "@ai-writer/shared": "workspace:*",
+    "@fastify/cors": "^10.0.0",
+    "@fastify/jwt": "^9.0.0",
+    "@fastify/rate-limit": "^10.0.0",
+    "@prisma/client": "6.19.3",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.0",
+    "fastify": "^5.0.0",
+    "pino": "^9.5.0",
+    "pino-pretty": "^11.0.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^22.0.0",
+    "prisma": "6.19.3",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "common": {
+    "appName": "智能写作助手",
+    "appDescription": "AI 驱动的全场景写作工具",
+    "loading": "加载中...",
+    "error": "出错了",
+    "retry": "重试",
+    "save": "保存",
+    "cancel": "取消",
+    "delete": "删除",
+    "confirm": "确认",
+    "search": "搜索"
+  },
+  "nav": {
+    "templates": "模板库",
+    "documents": "我的文档",
+    "settings": "设置",
+    "logout": "退出登录"
+  },
+  "auth": {
+    "login": "登录",
+    "register": "注册",
+    "email": "邮箱",
+    "password": "密码",
+    "name": "昵称（选填）",
+    "loginButton": "登录",
+    "registerButton": "创建账号",
+    "noAccount": "还没有账号？",
+    "hasAccount": "已有账号？",
+    "goToRegister": "去注册",
+    "goToLogin": "去登录"
+  },
+  "editor": {
+    "untitled": "未命名文档",
+    "placeholder": "开始写作，或按 / 打开命令面板...",
+    "wordCount": "{count} 字",
+    "lastSaved": "上次保存 {time}",
+    "saving": "保存中...",
+    "saved": "已保存"
+  },
+  "aiInline": {
+    "polish": "润色",
+    "expand": "扩写",
+    "shorten": "缩写",
+    "correct": "纠错",
+    "translate": "翻译",
+    "changeTone": "改语气",
+    "continue": "续写",
+    "processing": "AI 处理中..."
+  },
+  "aiChat": {
+    "title": "AI 写作助手",
+    "placeholder": "输入消息，让 AI 帮你写作...",
+    "send": "发送",
+    "emptyState": "向 AI 提问或让它帮你写作",
+    "contextHint": "已感知当前文档内容"
+  },
+  "templates": {
+    "title": "模板库",
+    "emptyState": "暂无模板",
+    "categories": {
+      "office": "职场办公",
+      "creative": "创意写作",
+      "academic": "学术研究",
+      "social": "生活社交",
+      "marketing": "营销商业"
+    },
+    "useTemplate": "使用模板",
+    "preview": "预览",
+    "generate": "生成初稿"
+  },
+  "documents": {
+    "title": "我的文档",
+    "emptyState": "还没有文档，点击创建第一篇",
+    "create": "新建文档",
+    "rename": "重命名",
+    "deleteConfirm": "确定要删除这篇文档吗？",
+    "searchPlaceholder": "搜索文档标题..."
+  },
+  "sidebar": {
+    "documents": "文档",
+    "templates": "模板",
+    "collapse": "收起侧边栏",
+    "expand": "展开侧边栏"
+  }
+}

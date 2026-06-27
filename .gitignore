@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+.next/
+out/
+build/
+
+# Environment
+.env
+.env.local
+.env.production
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Prisma
+database/prisma/*.db
+database/prisma/*.db-journal
+
+# Test
+coverage/
+.playwright/
+
+# Turbo
+.turbo/
+
+# Uploads (dev)
+uploads/
